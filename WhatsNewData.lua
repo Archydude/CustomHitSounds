@@ -2,10 +2,13 @@
 ArchdudeWhatsNew:Register("CustomHitSounds", {
 	title = "Custom Hit Sounds",
 	icon = "Interface\\Icons\\INV_Misc_Horn_02",
-	version = "1.0.0",
+	version = "1.0.1",
 	seen = "CustomHitSoundsWhatsNew",
 	saved = { "CustomHitSoundsDB" },
 	changes = {
+		{ "1.0.1",
+			"All combat events now start set to |cffffd100No sound|r on a fresh install (and after clicking |cffffd100Reset defaults|r), so nothing plays until you pick the sounds you want. Existing saved choices are kept.",
+		},
 		{ "1.0.0",
 			"First release for WoW Forever.",
 			"Ships with 22 built-in silly cartoon combat sounds: Bonk, Super Bonk, Frying Pan Clang, Cartoon Slap, Squeaky Hammer, Anvil Drop, Bubble Pop, Cartoon Boing, Sad Trombone, Slide Whistle Down/Up, Cartoon Zip, Clown Horn Honk, Rubber Duck Squeak, Cartoon Ricochet, Coconut Clack, Game Show Buzzer, Cartoon Ouch, Fairy Sparkle, Angel Harp Flourish, Silly Fanfare, and Party Kazoo.",

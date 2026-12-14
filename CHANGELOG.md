@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.1
+
+- All combat events now start set to **No sound** on a fresh install (and after clicking **Reset defaults**), so nothing plays until you pick the sounds you want. Existing saved choices are kept.
+
 ## 1.0.0
 
 - First release for WoW Forever.

@@ -125,27 +125,27 @@ end
 ---------------------------------------------------------------------------
 
 ns.DEFAULT_EVENT_SOUNDS = {
-	hit        = "sfx:bonk",
-	crit       = "sfx:super_bonk",
-	miss       = "sfx:boing",
-	dodge      = "sfx:whoosh_zip",
-	parry      = "sfx:ricochet",
-	block      = "sfx:coconut_block",
-	resist     = "sfx:clown_honk",
-	glancing   = "sfx:squeaky_bonk",
+	hit        = "none",
+	crit       = "none",
+	miss       = "none",
+	dodge      = "none",
+	parry      = "none",
+	block      = "none",
+	resist     = "none",
+	glancing   = "none",
 	heal       = "none",
-	healCrit   = "sfx:angel_harp",
-	kill       = "sfx:victory_horn",
+	healCrit   = "none",
+	kill       = "none",
 
 	inHit      = "none",
-	inCrit     = "sfx:ouch_spring",
+	inCrit     = "none",
 	inMiss     = "none",
-	inDodge    = "sfx:slide_up",
-	inParry    = "sfx:mega_pan",
-	inBlock    = "sfx:coconut_block",
+	inDodge    = "none",
+	inParry    = "none",
+	inBlock    = "none",
 	inResist   = "none",
 	inHeal     = "none",
-	inHealCrit = "sfx:sparkle_heal",
+	inHealCrit = "none",
 }
 
 ns.DEFAULTS = {

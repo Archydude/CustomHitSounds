@@ -58,11 +58,11 @@ This addon was made with AI.
 
 ## B. Upload File form
 
-**File:** `dist\CustomHitSounds-1.0.0.zip`
+**File:** `dist\CustomHitSounds-1.0.1.zip`
 
 **Display name**
 ```
-Custom Hit Sounds 1.0.0
+Custom Hit Sounds 1.0.1
 ```
 
 **Release type:** `Release`
@@ -71,6 +71,9 @@ Custom Hit Sounds 1.0.0
 
 **Changelog**
 ```markdown
+1.0.1
+- All combat events now start set to No sound on a fresh install (and after Reset defaults), so nothing plays until you pick the sounds you want. Existing saved choices are kept.
+
 1.0.0
 - First release for WoW Forever.
 - Includes 22 built-in silly cartoon combat sounds (Bonk, Super Bonk, Frying Pan Clang, Cartoon Boing, Sad Trombone, Clown Horn Honk, Rubber Duck Squeak, Anvil Drop, Slide Whistles, Silly Fanfare, and more).
