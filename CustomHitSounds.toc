@@ -1,0 +1,28 @@
+## Interface: 16001
+## Title: Custom Hit Sounds
+## Notes: Play silly cartoon bonks or your own .mp3/.ogg audio files on hits, crits, misses, dodges, parries, blocks, heals, and killing blows.
+## Author: Archdude
+## Version: 1.0.0
+## SavedVariables: CustomHitSoundsDB, CustomHitSoundsWhatsNew
+## IconTexture: Interface\Icons\INV_Misc_Horn_02
+## Category-enUS: Combat
+## X-License: MIT
+## X-Curse-Project-ID: 1875674
+## AddonCompartmentFunc: CustomHitSounds_OnAddonCompartmentClick
+## AddonCompartmentFuncOnEnter: CustomHitSounds_OnAddonCompartmentEnter
+## AddonCompartmentFuncOnLeave: CustomHitSounds_OnAddonCompartmentLeave
+## OptionalDeps: LibStub, CallbackHandler-1.0, LibDataBroker-1.1, LibDBIcon-1.0, LibSharedMedia-3.0
+
+Libs\LibStub\LibStub.lua
+Libs\CallbackHandler-1.0\CallbackHandler-1.0.lua
+Libs\LibDataBroker-1.1\LibDataBroker-1.1.lua
+Libs\LibDBIcon-1.0\LibDBIcon-1.0.lua
+
+Constants.lua
+Sounds.lua
+Combat.lua
+Minimap.lua
+Options.lua
+Core.lua
+WhatsNew.lua
+WhatsNewData.lua
