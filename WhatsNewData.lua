@@ -2,10 +2,15 @@
 ArchdudeWhatsNew:Register("CustomHitSounds", {
 	title = "Custom Hit Sounds",
 	icon = "Interface\\Icons\\INV_Misc_Horn_02",
-	version = "1.0.1",
+	version = "1.0.2",
 	seen = "CustomHitSoundsWhatsNew",
 	saved = { "CustomHitSoundsDB" },
 	changes = {
+		{ "1.0.2",
+			"Repeat cooldown now defaults to |cffffd100Off|r (|cffffd1000 ms|r) so there is no delay between hits (you can still raise it in |cffffd100/chs|r if you want throttling).",
+			"Outgoing combat sounds now work in parties and raids while filtering out group members' hits by syncing to your own abilities and weapon swing cadence (with physical-vs-spell filtering).",
+			"Fixed hearing other players' hit sounds when clicking on a mob or target dummy another player is fighting: skips mobs tagged by others and targets you aren't actively attacking.",
+		},
 		{ "1.0.1",
 			"All combat events now start set to |cffffd100No sound|r on a fresh install (and after clicking |cffffd100Reset defaults|r), so nothing plays until you pick the sounds you want. Existing saved choices are kept.",
 		},

@@ -33,11 +33,16 @@ function ns.LoadSettings()
 		end
 	end
 
-	-- Migrate older installs to the current silly-sound defaults and drop removed keys.
+	-- Migrate older installs and drop removed keys.
 	local prevVersion = tonumber(saved.dbVersion) or 1
 	if prevVersion < 3 then
 		saved.events = deepCopy(ns.DEFAULT_EVENT_SOUNDS)
-		saved.dbVersion = 3
+	end
+	if prevVersion < 4 then
+		if saved.cooldownMs == 150 then
+			saved.cooldownMs = 0
+		end
+		saved.dbVersion = 4
 	end
 	saved.outgoingSoloOnly = nil
 	saved.onlyInCombat = nil

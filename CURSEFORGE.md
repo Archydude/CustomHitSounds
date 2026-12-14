@@ -45,7 +45,7 @@ Configure each event separately with a one-click **Test** button: Normal hit, Cr
 
 ### Built for comfortable combat
 - Audio channel picker (`Master`, `SFX`, `Dialog`, `Ambience`, `Music`) and a **repeat cooldown** slider so rapid hits don't overlap.
-- Toggles for dungeons & raids and battlegrounds & arenas; group members never trigger your outgoing sounds.
+- Toggles for dungeons & raids and battlegrounds & arenas; mobs you aren't attacking or tagged by strangers stay quiet automatically.
 - Left-click the minimap button (or type `/chs`) for options; right-click to mute/unmute.
 
 This addon was made with AI.
@@ -58,11 +58,11 @@ This addon was made with AI.
 
 ## B. Upload File form
 
-**File:** `dist\CustomHitSounds-1.0.1.zip`
+**File:** `dist\CustomHitSounds-1.0.2.zip`
 
 **Display name**
 ```
-Custom Hit Sounds 1.0.1
+Custom Hit Sounds 1.0.2
 ```
 
 **Release type:** `Release`
@@ -71,6 +71,11 @@ Custom Hit Sounds 1.0.1
 
 **Changelog**
 ```markdown
+1.0.2
+- Repeat cooldown now defaults to Off (0 ms) so there is no delay between hits.
+- Outgoing combat sounds now work in parties and raids while filtering out group members' hits by syncing to your own abilities and weapon swing cadence.
+- Fixed hearing other players' hit sounds when clicking on a mob or target dummy another player is fighting: skips mobs tagged by others and targets you aren't actively attacking.
+
 1.0.1
 - All combat events now start set to No sound on a fresh install (and after Reset defaults), so nothing plays until you pick the sounds you want. Existing saved choices are kept.
 

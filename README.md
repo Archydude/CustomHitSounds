@@ -16,14 +16,14 @@ Play silly cartoon bonks or your own `.mp3` / `.ogg` audio clips whenever you hi
 - **Playback & character-only controls:**
   - Choose which audio channel plays (`Master`, `Sound Effects`, `Dialog`, `Ambience`, or `Music`).
   - Set a **repeat cooldown** (`0 ms` – `2000 ms`) so rapid hits or damage-over-time ticks don't overlap.
-  - Separate toggles for dungeons & raids and battlegrounds & arenas; group members never trigger your sounds.
+  - Separate toggles for dungeons & raids and battlegrounds & arenas; targets you aren't attacking or that are tagged by strangers stay quiet automatically.
 - **Minimap button & slash commands:** Left-click the minimap button for options, right-click to mute/unmute.
 
 ## Good to know (WoW Forever)
 
 - Because WoW Forever restricts addon access to the raw combat log, outgoing sounds listen to combat feedback on your **current enemy target**:
   - **Solo:** every hit, crit, and miss on your target is yours.
-  - **In groups and raids:** outgoing target sounds pause while grouped so other players' hits never trigger your sounds. Your killing blows and all incoming sounds on your own character always stay active.
+  - **In groups and raids:** works on targets you are actively attacking or have threat on. Because WoW Forever does not tell addons who dealt each hit on a shared mob, group members hitting the exact same target can also trigger outgoing sounds (untick **Play in dungeons and raids** if you want quiet instances). Your killing blows and all incoming sounds on your own character are always strictly yours.
   - World of Warcraft only detects newly added `.mp3`/`.ogg` audio files after a **full game restart** (not `/reload`).
 
 ## Slash commands

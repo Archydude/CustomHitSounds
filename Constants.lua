@@ -149,10 +149,10 @@ ns.DEFAULT_EVENT_SOUNDS = {
 }
 
 ns.DEFAULTS = {
-	dbVersion    = 3,
+	dbVersion    = 4,
 	enabled      = true,
 	channel      = "Master",
-	cooldownMs   = 150,
+	cooldownMs   = 0,
 	inInstances  = true,
 	inPvp        = true,
 	minimap      = { hide = false, minimapPos = ns.MINIMAP_START_POS },

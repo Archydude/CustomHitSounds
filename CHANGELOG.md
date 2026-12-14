@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.2
+
+- Repeat cooldown now defaults to **Off** (`0 ms`) so there is no delay between hits (you can still raise it in `/chs` if you want throttling).
+- Outgoing combat sounds now work in parties and raids while filtering out group members' hits by syncing to your own abilities and weapon swing cadence (with physical-vs-spell filtering).
+- Fixed hearing other players' hit sounds when clicking on a mob or target dummy another player is fighting: skips mobs tagged by others and targets you aren't actively attacking.
+
 ## 1.0.1
 
 - All combat events now start set to **No sound** on a fresh install (and after clicking **Reset defaults**), so nothing plays until you pick the sounds you want. Existing saved choices are kept.

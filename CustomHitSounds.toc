@@ -2,7 +2,7 @@
 ## Title: Custom Hit Sounds
 ## Notes: Play silly cartoon bonks or your own .mp3/.ogg audio files on hits, crits, misses, dodges, parries, blocks, heals, and killing blows.
 ## Author: Archdude
-## Version: 1.0.1
+## Version: 1.0.2
 ## SavedVariables: CustomHitSoundsDB, CustomHitSoundsWhatsNew
 ## IconTexture: Interface\Icons\INV_Misc_Horn_02
 ## Category-enUS: Combat

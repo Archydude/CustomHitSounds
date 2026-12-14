@@ -586,7 +586,7 @@ function Options.Create()
 	y = buildCustomSounds(y)
 	y = buildEventGroup(
 		"Outgoing combat (your target)",
-		"Plays on your current enemy target while solo (paused in groups so party members never trigger your sounds).",
+		"Plays on your current enemy target while you are attacking it. (Note: in groups, WoW Forever doesn't separate who hit a shared target.)",
 		"outgoing", y)
 	y = buildEventGroup(
 		"Incoming combat (on you)",
