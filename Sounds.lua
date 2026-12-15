@@ -127,7 +127,11 @@ function Sounds.CustomSpec(slug)
 	return CUSTOM_PREFIX .. slug
 end
 
--- Adds or updates a custom sound entry in ns.db.customSounds.
+local function customTable()
+	return ns.global and ns.global.customSounds
+end
+
+-- Adds or updates a custom sound entry in ns.global.customSounds (shared across all profiles).
 -- Returns spec, nil on success, or nil, errorMessage on failure.
 function Sounds.AddCustom(name, source)
 	local cleanName = strtrim(tostring(name or ""))
@@ -142,34 +146,48 @@ function Sounds.AddCustom(name, source)
 		return nil, "The name needs at least one letter or number."
 	end
 
-	ns.db.customSounds[slug] = {
+	local customs = customTable()
+	if not customs then return nil, "Settings are not loaded yet." end
+	customs[slug] = {
 		name = cleanName,
 		source = strtrim(tostring(source)),
 	}
 	return Sounds.CustomSpec(slug), nil
 end
 
--- Removes a custom sound and clears any event references pointing to it.
-function Sounds.RemoveCustom(slug)
-	if not (ns.db and ns.db.customSounds and ns.db.customSounds[slug]) then return false end
-	ns.db.customSounds[slug] = nil
-	local targetSpec = Sounds.CustomSpec(slug)
-	for eventKey, value in pairs(ns.db.events) do
+local function clearCustomFromEvents(events, targetSpec)
+	if type(events) ~= "table" then return end
+	for eventKey, value in pairs(events) do
 		if value == targetSpec then
-			ns.db.events[eventKey] = "none"
+			events[eventKey] = "none"
 		elseif type(value) == "table" then
 			local kept = {}
 			for _, spec in ipairs(value) do
 				if spec ~= targetSpec then kept[#kept + 1] = spec end
 			end
 			if #kept == 0 then
-				ns.db.events[eventKey] = "none"
+				events[eventKey] = "none"
 			elseif #kept == 1 then
-				ns.db.events[eventKey] = kept[1]
+				events[eventKey] = kept[1]
 			else
-				ns.db.events[eventKey] = kept
+				events[eventKey] = kept
 			end
 		end
+	end
+end
+
+-- Removes a custom sound and clears any event references pointing to it across all profiles.
+function Sounds.RemoveCustom(slug)
+	local customs = customTable()
+	if not (customs and customs[slug]) then return false end
+	customs[slug] = nil
+	local targetSpec = Sounds.CustomSpec(slug)
+	if ns.global and type(ns.global.profiles) == "table" then
+		for _, profile in pairs(ns.global.profiles) do
+			clearCustomFromEvents(profile.events, targetSpec)
+		end
+	elseif ns.db and ns.db.events then
+		clearCustomFromEvents(ns.db.events, targetSpec)
 	end
 	Sounds.SyncGameMutes()
 	return true
@@ -178,8 +196,9 @@ end
 -- Returns custom sounds sorted alphabetically by display name.
 function Sounds.SortedCustom()
 	local out = {}
-	if not (ns.db and ns.db.customSounds) then return out end
-	for slug, entry in pairs(ns.db.customSounds) do
+	local customs = customTable()
+	if not customs then return out end
+	for slug, entry in pairs(customs) do
 		if type(entry) == "table" and type(entry.name) == "string" and type(entry.source) == "string" then
 			local parsed = Sounds.ParseCustomSource(entry.source)
 			out[#out + 1] = {
@@ -208,7 +227,8 @@ function Sounds.SpecLabel(spec)
 	if SFX_BY_SPEC[spec] then return SFX_BY_SPEC[spec].name end
 	if spec:sub(1, #CUSTOM_PREFIX) == CUSTOM_PREFIX then
 		local slug = spec:sub(#CUSTOM_PREFIX + 1)
-		local entry = ns.db and ns.db.customSounds and ns.db.customSounds[slug]
+		local customs = customTable()
+		local entry = customs and customs[slug]
 		if entry then return entry.name end
 		return "Missing custom sound"
 	end
@@ -302,7 +322,8 @@ function Sounds.PlaySpec(spec, channelOverride)
 
 	if spec:sub(1, #CUSTOM_PREFIX) == CUSTOM_PREFIX then
 		local slug = spec:sub(#CUSTOM_PREFIX + 1)
-		local entry = ns.db and ns.db.customSounds and ns.db.customSounds[slug]
+		local customs = customTable()
+		local entry = customs and customs[slug]
 		if not entry then
 			return false, "That custom sound was removed."
 		end
@@ -395,7 +416,7 @@ function Sounds.SyncGameMutes()
 	if not (MuteSoundFile and UnmuteSoundFile and ns.GAME_MUTE_FILES) then return 0 end
 
 	local want = {}
-	if ns.db and ns.db.enabled and ns.db.muteGameHits then
+	if ns.IsEnabled() and ns.db and ns.db.muteGameHits then
 		for category, ids in pairs(ns.GAME_MUTE_FILES) do
 			if categoryHasSound(category) then
 				for _, id in ipairs(ids) do

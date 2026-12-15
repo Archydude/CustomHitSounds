@@ -124,8 +124,98 @@ local function makeInput(parent, width, placeholder)
 end
 
 ---------------------------------------------------------------------------
+-- Profiles
+---------------------------------------------------------------------------
+
+local function buildProfiles(y)
+	makeHeading("Profile", y)
+	y = y - 30
+
+	local label = makeText(content, "GameFontHighlight", "This character uses")
+	label:SetPoint("TOPLEFT", 20, y - 6)
+
+	local menu = CreateFrame("DropdownButton", nil, content, "WowStyle1DropdownTemplate")
+	menu:SetWidth(170)
+	menu:SetPoint("TOPLEFT", 160, y)
+	if menu.Text then menu.Text:SetFontObject("GameFontHighlight") end
+
+	local function refreshProfileMenu()
+		local current = ns.ActiveProfileName()
+		if menu.SetDefaultText then menu:SetDefaultText(current) end
+		if menu.OverrideText then menu:OverrideText(current) end
+		menu:GenerateMenu()
+	end
+
+	if menu.SetSelectionText then
+		menu:SetSelectionText(function() return ns.ActiveProfileName() end)
+	end
+	if menu.SetDefaultText then
+		menu:SetDefaultText(ns.ActiveProfileName())
+	end
+	if menu.OverrideText then
+		menu:OverrideText(ns.ActiveProfileName())
+	end
+	menu:SetupMenu(function(_, root)
+		for _, name in ipairs(ns.ProfileNames()) do
+			root:CreateRadio(name,
+				function() return ns.ActiveProfileName() == name end,
+				function() ns.UseProfile(name) end)
+		end
+	end)
+	attachTooltip(menu, "Profile",
+		"A profile stores all 20 event sounds and playback settings. Characters can share one, or each can use its own. Custom sounds stay shared across all profiles.")
+
+	local x = 340
+	local specs = {
+		{ "New",    56, "New profile",    "Creates a new profile with default settings and switches this character to it.",
+			function() ns.AskProfileName("new") end },
+		{ "Copy",   56, "Copy profile",   "Duplicates this profile under a new name and switches this character to it.",
+			function() ns.AskProfileName("copy", ns.ActiveProfileName()) end },
+		{ "Rename", 70, "Rename profile", "Renames this profile for every character using it.",
+			function() ns.AskProfileName("rename", ns.ActiveProfileName()) end },
+		{ "Delete", 64, "Delete profile", "Deletes this profile, after asking. Characters using it move to Default (or another profile).",
+			function() ns.AskDeleteProfile(ns.ActiveProfileName()) end },
+	}
+	local deleteBtn
+	for _, spec in ipairs(specs) do
+		local btn = makeButton(content, spec[1], spec[2], spec[5])
+		btn:SetPoint("TOPLEFT", x, y - 1)
+		attachTooltip(btn, spec[3], spec[4])
+		x = x + spec[2] + 6
+		deleteBtn = btn
+	end
+	y = y - 30
+
+	local users = makeText(content, "GameFontDisable", "", WIDTH - 30)
+	users:SetPoint("TOPLEFT", 20, y)
+
+	addRefresher("profile", function()
+		refreshProfileMenu()
+		deleteBtn:SetEnabled(#ns.ProfileNames() > 1)
+		local others = {}
+		for _, key in ipairs(ns.ProfileUsers(ns.ActiveProfileName())) do
+			if key ~= ns.CHAR_KEY then
+				others[#others + 1] = (key:gsub("%-$", ""))
+			end
+		end
+		users:SetText(#others > 0
+			and ("Also used by " .. table.concat(others, ", ") .. ".")
+			or "No other character uses this profile.")
+	end)
+
+	return y - 34
+end
+
+---------------------------------------------------------------------------
 -- Playback and filter settings
 ---------------------------------------------------------------------------
+
+local function channelLabel(key)
+	for _, ch in ipairs(ns.CHANNELS) do
+		if ch.key == key then return ch.name end
+	end
+	return key or "Master"
+end
 
 local function buildGeneral(y)
 	makeHeading("Playback and filters", y)
@@ -138,16 +228,28 @@ local function buildGeneral(y)
 	chanMenu:SetWidth(220)
 	chanMenu:SetPoint("TOPLEFT", 180, y)
 	if chanMenu.Text then chanMenu.Text:SetFontObject("GameFontHighlight") end
+	local function refreshChannelMenu()
+		local txt = channelLabel(ns.db.channel)
+		if chanMenu.SetDefaultText then chanMenu:SetDefaultText(txt) end
+		if chanMenu.OverrideText then chanMenu:OverrideText(txt) end
+		chanMenu:GenerateMenu()
+	end
+	if chanMenu.SetSelectionText then
+		chanMenu:SetSelectionText(function() return channelLabel(ns.db.channel) end)
+	end
 	chanMenu:SetupMenu(function(_, root)
 		for _, ch in ipairs(ns.CHANNELS) do
 			root:CreateRadio(ch.name,
 				function() return ns.db.channel == ch.key end,
-				function() ns.db.channel = ch.key end)
+				function()
+					ns.db.channel = ch.key
+					refreshChannelMenu()
+				end)
 		end
 	end)
 	attachTooltip(chanMenu, "Sound channel",
 		"Which WoW audio channel Custom Hit Sounds plays on. Master is heard even when Sound Effects are turned down.")
-	addRefresher("general", function() chanMenu:GenerateMenu() end)
+	addRefresher("general", refreshChannelMenu)
 	y = y - 38
 
 	-- Repeat cooldown slider
@@ -216,7 +318,7 @@ local function buildGeneral(y)
 	local mini = makeCheckbox(
 		"Show minimap button",
 		"Show the Custom Hit Sounds button on your minimap. Same as /chs minimap.",
-		function() return not ns.db.minimap.hide end,
+		function() return not (ns.global and ns.global.minimap and ns.global.minimap.hide) end,
 		function(v) ns.MinimapButton.SetShown(v) end,
 		"minimap")
 	mini:SetPoint("TOPLEFT", 16, y)
@@ -528,7 +630,7 @@ end
 ---------------------------------------------------------------------------
 
 StaticPopupDialogs[RESET_POPUP] = {
-	text = "Reset all Custom Hit Sounds event assignments and filters to defaults? Your custom sound list will be kept.",
+	text = "Reset profile \"%s\" to default sounds and playback settings? Your other profiles and custom sounds will be kept.",
 	button1 = YES,
 	button2 = NO,
 	OnAccept = function()
@@ -574,8 +676,8 @@ function Options.Create()
 	local y = -80
 	local enableCheck = makeCheckbox(
 		"Enable Custom Hit Sounds",
-		"Master switch for all combat sounds. Same as /chs on and /chs off.",
-		function() return ns.db.enabled end,
+		"Master switch for combat sounds on this character. Same as /chs on and /chs off.",
+		function() return ns.IsEnabled() end,
 		function(v) ns.SetEnabled(v, false) end,
 		"enabled")
 	enableCheck:SetPoint("TOPLEFT", 16, y)
@@ -584,21 +686,22 @@ function Options.Create()
 		ns.MuteAllEvents()
 	end)
 	muteAllBtn:SetPoint("TOPRIGHT", content, "TOPLEFT", WIDTH - 140, y - 2)
-	attachTooltip(muteAllBtn, "Mute all events", "Sets every combat event to No sound without deleting your custom sounds.")
+	attachTooltip(muteAllBtn, "Mute all events", "Sets every combat event in this profile to No sound without deleting your custom sounds.")
 
-	local resetBtn = makeButton(content, "Reset defaults", 126, function()
-		StaticPopup_Show(RESET_POPUP)
+	local resetBtn = makeButton(content, "Reset profile", 126, function()
+		StaticPopup_Show(RESET_POPUP, ns.ActiveProfileName())
 	end)
 	resetBtn:SetPoint("LEFT", muteAllBtn, "RIGHT", 10, 0)
-	attachTooltip(resetBtn, "Reset defaults", "Restores default event sounds and playback settings (keeps your custom sounds).")
+	attachTooltip(resetBtn, "Reset profile", "Restores default event sounds and playback settings for this profile (keeps your custom sounds and other profiles).")
 
 	y = y - 46
 
+	y = buildProfiles(y)
 	y = buildGeneral(y)
 	y = buildCustomSounds(y)
 	y = buildEventGroup(
 		"Outgoing combat (your target)",
-		"Plays on your current enemy target while you are attacking it. (Note: in groups, WoW Forever doesn't separate who hit a shared target.)",
+		"Plays on your current enemy target while you are attacking it.",
 		"outgoing", y)
 	y = buildEventGroup(
 		"Incoming combat (on you)",

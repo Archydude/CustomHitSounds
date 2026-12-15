@@ -198,7 +198,7 @@ end
 -- `ctx` is optional (for unit tests); in-game values are read when omitted.
 function Combat.ShouldPlay(eventKey, ctx)
 	local db = ns.db
-	if not (db and db.enabled) then return false, "disabled" end
+	if not (db and ns.IsEnabled()) then return false, "disabled" end
 	local info = ns.EVENT_BY_KEY[eventKey]
 	if not info then return false, "unknown" end
 
@@ -406,7 +406,7 @@ frame:SetScript("OnEvent", function(_, event, ...)
 end)
 
 function Combat.UpdateRegistration()
-	if ns.db and ns.db.enabled then
+	if ns.IsEnabled() then
 		frame:RegisterEvent("UNIT_COMBAT")
 		frame:RegisterEvent("PARTY_KILL")
 		frame:RegisterEvent("PLAYER_ENTER_COMBAT")

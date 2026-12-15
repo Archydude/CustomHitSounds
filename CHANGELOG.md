@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.0
+
+- Added **Retail** support alongside **WoW Forever**.
+- Added **Profiles**: create, copy, rename, and delete named sound profiles in `/chs` (or switch anytime with `/chs profile <name>`). Each character picks its own profile or shares one with alts, while your custom sounds and minimap button stay shared across all profiles. Existing setups automatically become your **Default** profile.
+- Added the **Arnold Voice Pack** (huge thanks to **Ashalar** for recording all the voices!): 33 original Arnold impression clips (*"Get to the choppa!"*, *"Hasta la vista, baby!"*, *"AAAUUUGHHH!"*, *"Crush your enemies!"*, *"Put that cookie down!"*, *"If it bleeds, we can kill it"*, *"Heh, that tickles!"*, *"I'll be back"*, *"Get down!"*, *"Thank you!"*, and more), trimmed tight and leveled for combat. Available in every event dropdown and Random Pool.
+
 ## 1.0.3
 
 - Added **Mute default game weapon sounds when replaced** (on by default in `/chs`): automatically silences WoW's built-in weapon hit, crit, parry, shield block, and swing sounds for each category where you have a custom sound assigned, and unmutes them again when cleared or when Custom Hit Sounds is muted.

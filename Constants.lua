@@ -53,6 +53,7 @@ ns.SFX_GROUPS = {
 	{ key = "hits",   title = "Bonks & Hits" },
 	{ key = "misses", title = "Misses, Dodges & Fails" },
 	{ key = "bonus",  title = "Heals & Kills" },
+	{ key = "arnold", title = "Arnold Voice Pack" },
 }
 
 ns.SILLY_SOUNDS = {
@@ -83,6 +84,41 @@ ns.SILLY_SOUNDS = {
 	{ key = "angel_harp",    group = "bonus",  name = "Angel Harp Flourish", file = "angel_harp.ogg" },
 	{ key = "victory_horn",  group = "bonus",  name = "Silly Fanfare",       file = "victory_horn.ogg" },
 	{ key = "party_kazoo",   group = "bonus",  name = "Party Kazoo",         file = "party_kazoo.ogg" },
+
+	-- Arnold Voice Pack (original impressions voiced by Ashalar)
+	{ key = "arnold_uaaagh",         group = "arnold", name = "Arnold: AAAUUUGHHH!",                    file = "arnold_uaaagh.ogg" },
+	{ key = "arnold_get_down",       group = "arnold", name = "Arnold: Get down!",                      file = "arnold_get_down.ogg" },
+	{ key = "arnold_get_down_now",   group = "arnold", name = "Arnold: Get down, get down now!",        file = "arnold_get_down_now.ogg" },
+	{ key = "arnold_choppa",         group = "arnold", name = "Arnold: Get to the choppa!",             file = "arnold_choppa.ogg" },
+	{ key = "arnold_choppa_go",      group = "arnold", name = "Arnold: Get to the CHOPPA! (yell)",      file = "arnold_choppa_go.ogg" },
+	{ key = "arnold_choppa_kindly",  group = "arnold", name = "Arnold: Kindly move to the choppa",      file = "arnold_choppa_kindly.ogg" },
+	{ key = "arnold_choppa_jump",    group = "arnold", name = "Arnold: Jump, get down from the choppa", file = "arnold_choppa_jump.ogg" },
+	{ key = "arnold_hasta1",         group = "arnold", name = "Arnold: Hasta la vista, baby!",          file = "arnold_hasta1.ogg" },
+	{ key = "arnold_hasta2",         group = "arnold", name = "Arnold: Hasta la vista, baby! (2)",      file = "arnold_hasta2.ogg" },
+	{ key = "arnold_ill_be_back",    group = "arnold", name = "Arnold: I'll be back",                   file = "arnold_ill_be_back.ogg" },
+	{ key = "arnold_huagh_back",     group = "arnold", name = "Arnold: Huagh! I'll be back",            file = "arnold_huagh_back.ogg" },
+	{ key = "arnold_maybe_back",     group = "arnold", name = "Arnold: Maybe I'll be back, maybe not",  file = "arnold_maybe_back.ogg" },
+	{ key = "arnold_do_it",          group = "arnold", name = "Arnold: Come on, do it, do it now!",     file = "arnold_do_it.ogg" },
+	{ key = "arnold_do_it_now",      group = "arnold", name = "Arnold: Do it! Do it now!",              file = "arnold_do_it_now.ogg" },
+	{ key = "arnold_hit_it_now",     group = "arnold", name = "Arnold: Hit it now! Do it!",             file = "arnold_hit_it_now.ogg" },
+	{ key = "arnold_polite_hit",     group = "arnold", name = "Arnold: Asking politely, hit it",        file = "arnold_polite_hit.ogg" },
+	{ key = "arnold_come_on",        group = "arnold", name = "Arnold: Come on, augh!",                 file = "arnold_come_on.ogg" },
+	{ key = "arnold_bleed_kill",     group = "arnold", name = "Arnold: If it bleeds, we can kill it",   file = "arnold_bleed_kill.ogg" },
+	{ key = "arnold_crush",          group = "arnold", name = "Arnold: Crush your enemies!",            file = "arnold_crush.ogg" },
+	{ key = "arnold_kill_last",      group = "arnold", name = "Arnold: I lied",                         file = "arnold_kill_last.ogg" },
+	{ key = "arnold_no",             group = "arnold", name = "Arnold: NO! NAAA!",                      file = "arnold_no.ogg" },
+	{ key = "arnold_no_scream",      group = "arnold", name = "Arnold: AAH-NOOO!",                      file = "arnold_no_scream.ogg" },
+	{ key = "arnold_cookie",         group = "arnold", name = "Arnold: Put that cookie down!",          file = "arnold_cookie.ogg" },
+	{ key = "arnold_tickles",        group = "arnold", name = "Arnold: Heh, that tickles!",             file = "arnold_tickles.ogg" },
+	{ key = "arnold_get_back",       group = "arnold", name = "Arnold: Get back here!",                 file = "arnold_get_back.ogg" },
+	{ key = "arnold_why_running",    group = "arnold", name = "Arnold: Hey! Why are you running?",      file = "arnold_why_running.ogg" },
+	{ key = "arnold_thank_you",      group = "arnold", name = "Arnold: Thank you!",                     file = "arnold_thank_you.ogg" },
+	{ key = "arnold_who_daddy",      group = "arnold", name = "Arnold: Who is your daddy?",             file = "arnold_who_daddy.ogg" },
+	{ key = "arnold_duck",           group = "arnold", name = "Arnold: Make like a duck and... duck",   file = "arnold_duck.ogg" },
+	{ key = "arnold_ed_boy",         group = "arnold", name = "Arnold: Life has many doors, Ed-boy",    file = "arnold_ed_boy.ogg" },
+	{ key = "arnold_nipples",        group = "arnold", name = "Arnold: My nipples are very sensitive",  file = "arnold_nipples.ogg" },
+	{ key = "arnold_braunschweiger", group = "arnold", name = "Arnold: Arnold Braunschweiger!",         file = "arnold_braunschweiger.ogg" },
+	{ key = "arnold_party",          group = "arnold", name = "Arnold: See you at the party!",          file = "arnold_party.ogg" },
 }
 
 ---------------------------------------------------------------------------
@@ -148,15 +184,30 @@ ns.DEFAULT_EVENT_SOUNDS = {
 	inHealCrit = "none",
 }
 
-ns.DEFAULTS = {
-	dbVersion    = 4,
-	enabled      = true,
+ns.DEFAULT_PROFILE = "Default"
+ns.DB_VERSION = 5
+
+-- Per-profile settings (each character picks one profile; characters can share a profile).
+ns.PROFILE_DEFAULTS = {
 	channel      = "Master",
 	cooldownMs   = 0,
 	muteGameHits = true,
 	inInstances  = true,
 	inPvp        = true,
-	minimap      = { hide = false, minimapPos = ns.MINIMAP_START_POS },
 	events       = ns.DEFAULT_EVENT_SOUNDS,
+}
+
+-- Per-character settings.
+ns.CHAR_DEFAULTS = {
+	profile = ns.DEFAULT_PROFILE,
+	enabled = true,
+}
+
+-- Account-wide settings (custom sounds and minimap button are shared across all profiles).
+ns.GLOBAL_DEFAULTS = {
+	dbVersion    = ns.DB_VERSION,
+	profiles     = {}, -- [name] = profile settings
+	chars        = {}, -- ["Name-Realm"] = { profile = "Default", enabled = true }
+	minimap      = { hide = false, minimapPos = ns.MINIMAP_START_POS },
 	customSounds = {}, -- [slug] = { name = "Bonk", source = "bonk.mp3" }
 }

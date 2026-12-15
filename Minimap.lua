@@ -22,10 +22,15 @@ local function countActiveEvents()
 	return count
 end
 
+local function minimapDB()
+	return ns.global and ns.global.minimap
+end
+
 local function fillTooltip(tooltip)
 	tooltip:SetText(ns.TITLE)
+	tooltip:AddLine("Profile: " .. ns.ActiveProfileName(), 1, 0.82, 0)
 	local active = countActiveEvents()
-	if ns.db and ns.db.enabled then
+	if ns.IsEnabled() then
 		tooltip:AddLine("Enabled (" .. active .. " active " .. (active == 1 and "event" or "events") .. ")", 0.25, 1, 0.25)
 	else
 		tooltip:AddLine("Muted", 1, 0.35, 0.35)
@@ -36,7 +41,7 @@ end
 
 local function onClick(mouseButton)
 	if mouseButton == "RightButton" then
-		ns.SetEnabled(not ns.db.enabled, true)
+		ns.SetEnabled(not ns.IsEnabled(), true)
 	else
 		ns.OpenOptions()
 	end
@@ -45,9 +50,10 @@ end
 function MinimapButton.Create()
 	if registered then return end
 	registered = true
-	ns.db.minimap = ns.db.minimap or { hide = false, minimapPos = START_POSITION }
-	if ns.db.minimap.minimapPos == nil then
-		ns.db.minimap.minimapPos = START_POSITION
+	ns.global.minimap = ns.global.minimap or { hide = false, minimapPos = START_POSITION }
+	local db = minimapDB()
+	if db.minimapPos == nil then
+		db.minimapPos = START_POSITION
 	end
 	local launcher = LibStub("LibDataBroker-1.1"):NewDataObject(NAME, {
 		type = "launcher",
@@ -56,12 +62,13 @@ function MinimapButton.Create()
 		OnClick = function(_, mouseButton) onClick(mouseButton) end,
 		OnTooltipShow = fillTooltip,
 	})
-	LDBIcon:Register(NAME, launcher, ns.db.minimap)
+	LDBIcon:Register(NAME, launcher, db)
 end
 
 function MinimapButton.Refresh()
 	if not registered then return end
-	if ns.db.minimap.hide then
+	local db = minimapDB()
+	if db and db.hide then
 		LDBIcon:Hide(NAME)
 	else
 		LDBIcon:Show(NAME)
@@ -69,14 +76,18 @@ function MinimapButton.Refresh()
 end
 
 function MinimapButton.SetShown(shown)
-	ns.db.minimap.hide = not shown
+	local db = minimapDB()
+	if not db then return end
+	db.hide = not shown
 	MinimapButton.Refresh()
 end
 
 function MinimapButton.Toggle()
-	MinimapButton.SetShown(ns.db.minimap.hide)
+	local db = minimapDB()
+	if not db then return end
+	MinimapButton.SetShown(db.hide)
 	ns.Print("minimap button " ..
-		(ns.db.minimap.hide and "hidden. Type |cffffff00/chs minimap|r to bring it back." or "shown."))
+		(db.hide and "hidden. Type |cffffff00/chs minimap|r to bring it back." or "shown."))
 	if ns.Options and ns.Options.Refresh then ns.Options.Refresh("minimap") end
 end
 

@@ -10,3 +10,6 @@
 *.psd
 !*logo*
 !*Logo*
+
+# Raw unedited voice recordings (mastered .ogg clips live directly in Media\)
+Media/Arnold Voice Pack/

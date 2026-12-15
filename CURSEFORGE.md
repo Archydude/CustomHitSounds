@@ -13,7 +13,7 @@ Custom Hit Sounds
 
 **Summary**
 ```
-Play silly cartoon bonks or your own .mp3/.ogg audio clips on hits, crits, misses, dodges, parries, blocks, heals, and killing blows in WoW Forever.
+Play silly cartoon bonks, Arnold impression voices, or your own .mp3/.ogg audio clips on hits, crits, misses, dodges, parries, blocks, heals, and killing blows.
 ```
 
 **Main category:** `Combat`
@@ -29,12 +29,13 @@ Play silly cartoon bonks or your own .mp3/.ogg audio clips on hits, crits, misse
 ```markdown
 ## Make every hit, crit, and miss ridiculously fun
 
-Custom Hit Sounds turns combat in **WoW Forever** into a cartoon soundboard—with **22 built-in silly sound effects** ready out of the box plus full support for dropping in **your own `.mp3` / `.ogg` clips**.
+Custom Hit Sounds turns combat in **WoW Retail** and **WoW Forever** into a soundboard—with **55 built-in silly cartoon and Arnold impression sounds** ready to pick, plus full support for dropping in **your own `.mp3` / `.ogg` clips**.
 
-### 22 built-in silly cartoon sounds
+### 55 built-in sounds
 - **Bonks & Hits:** Bonk, Super Bonk, Frying Pan Clang, Cartoon Slap, Squeaky Hammer, Anvil Drop, Bubble Pop.
 - **Misses, Dodges & Fails:** Cartoon Boing, Sad Trombone, Slide Whistle Up/Down, Cartoon Zip, Clown Horn Honk, Rubber Duck Squeak, Cartoon Ricochet, Coconut Clack, Game Show Buzzer, Cartoon Ouch.
 - **Heals & Kills:** Fairy Sparkle, Angel Harp Flourish, Silly Fanfare, Party Kazoo.
+- **Arnold Voice Pack (33 clips — thanks to Ashalar!):** Original Arnold impressions (*"Get to the choppa!"*, *"Hasta la vista, baby!"*, *"AAAUUUGHHH!"*, *"Crush your enemies!"*, *"Put that cookie down!"*, *"Heh, that tickles!"*, *"I'll be back"*, and more).
 
 ### 20 combat events, outgoing and incoming
 Configure each event separately with a one-click **Test** button: Normal hit, Critical hit, Miss, Dodge, Parry, Block, Resist / Immune, Glancing blow, Heal, Critical heal, Killing blow, plus incoming hits, crits, dodges, parries, blocks, and heals on your own character.
@@ -44,9 +45,9 @@ Configure each event separately with a one-click **Test** button: Normal hit, Cr
 - **Random sound pools:** Assign one sound per event, or check multiple sounds in **Random pool** to vary every crit or miss without back-to-back repeats. Also works with other sound-pack addons.
 
 ### Built for comfortable combat
+- **Profiles:** Create, copy, rename, and delete named profiles in `/chs` (or switch quickly with `/chs profile <name>`). Share a profile across alts or give each character its own sound setup while keeping your custom sounds shared.
 - **Mute default game weapon sounds when replaced** silences WoW's built-in weapon hit, crit, parry, block, and swing audio for any category you customize, and unmutes automatically when cleared.
-- Audio channel picker (`Master`, `SFX`, `Dialog`, `Ambience`, `Music`), repeat cooldown slider, and dungeon/raid & PvP toggles.
-- Left-click the minimap button (or type `/chs`) for options; right-click to mute/unmute.
+- Audio channel picker (`Master`, `SFX`, `Dialog`, `Ambience`, `Music`), repeat cooldown slider, dungeon/raid & PvP toggles, and a minimap button (left-click for options, right-click to mute/unmute).
 
 This addon was made with AI.
 
@@ -58,19 +59,24 @@ This addon was made with AI.
 
 ## B. Upload File form
 
-**File:** `dist\CustomHitSounds-1.0.3.zip`
+**File:** `dist\CustomHitSounds-1.1.0.zip`
 
 **Display name**
 ```
-Custom Hit Sounds 1.0.3
+Custom Hit Sounds 1.1.0
 ```
 
 **Release type:** `Release`
 
-**Game versions:** Forever `1.60.1`.
+**Game versions:** Retail `12.1.7`, Forever `1.60.1`.
 
 **Changelog**
 ```markdown
+1.1.0
+- Added Retail (12.1.7) support alongside WoW Forever.
+- Added Profiles: create, copy, rename, and delete named sound profiles in /chs or switch with /chs profile <name>. Characters can share a profile or use separate ones, while custom sounds stay shared across all profiles.
+- Added the Arnold Voice Pack (huge thanks to Ashalar for recording all the voices!): 33 original Arnold impression clips ("Get to the choppa!", "Hasta la vista, baby!", "AAAUUUGHHH!", "Crush your enemies!", "Put that cookie down!", "If it bleeds, we can kill it", "Heh, that tickles!", "I'll be back", and more), available in every event dropdown and Random Pool.
+
 1.0.3
 - Added Mute default game weapon sounds when replaced (on by default in /chs): automatically silences WoW's built-in weapon hit, crit, parry, block, and swing sounds for each category where you have a custom sound assigned, and unmutes them when cleared or turned off.
 
