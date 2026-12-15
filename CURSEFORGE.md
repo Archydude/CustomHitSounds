@@ -44,8 +44,8 @@ Configure each event separately with a one-click **Test** button: Normal hit, Cr
 - **Random sound pools:** Assign one sound per event, or check multiple sounds in **Random pool** to vary every crit or miss without back-to-back repeats. Also works with other sound-pack addons.
 
 ### Built for comfortable combat
-- Audio channel picker (`Master`, `SFX`, `Dialog`, `Ambience`, `Music`) and a **repeat cooldown** slider so rapid hits don't overlap.
-- Toggles for dungeons & raids and battlegrounds & arenas; mobs you aren't attacking or tagged by strangers stay quiet automatically.
+- **Mute default game weapon sounds when replaced** silences WoW's built-in weapon hit, crit, parry, block, and swing audio for any category you customize, and unmutes automatically when cleared.
+- Audio channel picker (`Master`, `SFX`, `Dialog`, `Ambience`, `Music`), repeat cooldown slider, and dungeon/raid & PvP toggles.
 - Left-click the minimap button (or type `/chs`) for options; right-click to mute/unmute.
 
 This addon was made with AI.
@@ -58,11 +58,11 @@ This addon was made with AI.
 
 ## B. Upload File form
 
-**File:** `dist\CustomHitSounds-1.0.2.zip`
+**File:** `dist\CustomHitSounds-1.0.3.zip`
 
 **Display name**
 ```
-Custom Hit Sounds 1.0.2
+Custom Hit Sounds 1.0.3
 ```
 
 **Release type:** `Release`
@@ -71,6 +71,9 @@ Custom Hit Sounds 1.0.2
 
 **Changelog**
 ```markdown
+1.0.3
+- Added Mute default game weapon sounds when replaced (on by default in /chs): automatically silences WoW's built-in weapon hit, crit, parry, block, and swing sounds for each category where you have a custom sound assigned, and unmutes them when cleared or turned off.
+
 1.0.2
 - Repeat cooldown now defaults to Off (0 ms) so there is no delay between hits.
 - Outgoing combat sounds now work in parties and raids while filtering out group members' hits by syncing to your own abilities and weapon swing cadence.

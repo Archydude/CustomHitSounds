@@ -109,6 +109,7 @@ end
 function ns.SetEnabled(enabled, announce)
 	ns.db.enabled = enabled and true or false
 	ns.Combat.UpdateRegistration()
+	ns.Sounds.SyncGameMutes()
 	if ns.Options and ns.Options.Refresh then ns.Options.Refresh("enabled") end
 	if announce then
 		ns.Print(ns.db.enabled and "enabled." or "muted. Type |cffffff00/chs on|r to unmute.")
@@ -119,6 +120,7 @@ function ns.MuteAllEvents()
 	for _, info in ipairs(ns.EVENTS) do
 		ns.db.events[info.key] = "none"
 	end
+	ns.Sounds.SyncGameMutes()
 	if ns.Options and ns.Options.Refresh then ns.Options.Refresh("events") end
 	ns.Print("all combat events set to No sound.")
 end
@@ -133,6 +135,7 @@ function ns.ResetDefaults()
 	ns.db.minimap = keptMinimap
 	ns.Combat.ResetCooldowns()
 	ns.Combat.UpdateRegistration()
+	ns.Sounds.SyncGameMutes()
 	if ns.Options and ns.Options.Refresh then ns.Options.Refresh() end
 	ns.Print("reset to default sounds and playback settings (custom sounds kept).")
 end
@@ -150,6 +153,7 @@ boot:SetScript("OnEvent", function(self, _, name)
 	ns.Options.Create()
 	ns.MinimapButton.Create()
 	ns.Combat.UpdateRegistration()
+	ns.Sounds.SyncGameMutes()
 end)
 
 ---------------------------------------------------------------------------

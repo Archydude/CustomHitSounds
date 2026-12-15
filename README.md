@@ -13,7 +13,8 @@ Play silly cartoon bonks or your own `.mp3` / `.ogg` audio clips whenever you hi
   - **Incoming (on you):** Hit taken, Crit taken, Enemy missed, You dodged, You parried, You blocked, You resisted / immune, Heal received, and Crit heal received.
 - **Bring your own `.mp3` / `.ogg` files:** Create the folder `Interface\AddOns\CustomHitSoundsMedia\` once (kept separate so addon updates never overwrite your files), drop your clips in, **restart WoW**, then add them by filename (e.g. `nani.mp3`) right inside `/chs` with one-click **Test** buttons. You can also enter a full path or WoW sound ID.
 - **Random sound pools & sound packs:** Check multiple sounds in any event's **Random pool** submenu so every crit or miss picks a random clip without repeating twice in a row. Also picks up sounds from other sound-pack addons you already have installed.
-- **Playback & character-only controls:**
+- **Playback & mute controls:**
+  - **Mute default game weapon sounds when replaced** (on by default): silences WoW's built-in weapon hit, crit, parry, block, and swing sounds for each category where you assign a custom sound, and automatically unmutes them if you clear the event or mute the addon.
   - Choose which audio channel plays (`Master`, `Sound Effects`, `Dialog`, `Ambience`, or `Music`).
   - Set a **repeat cooldown** (`0 ms` – `2000 ms`) so rapid hits or damage-over-time ticks don't overlap.
   - Separate toggles for dungeons & raids and battlegrounds & arenas; targets you aren't attacking or that are tagged by strangers stay quiet automatically.

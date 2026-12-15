@@ -183,6 +183,18 @@ local function buildGeneral(y)
 	end)
 	y = y - 36
 
+	local muteGame = makeCheckbox(
+		"Mute default game weapon sounds when replaced",
+		"Silences WoW's built-in weapon hit, crit, parry, block, and swing sounds for each category where you have a custom sound assigned. Unmutes automatically when cleared or turned off. (Note: WoW mutes those sound files globally, and class-specific spell explosions aren't affected.)",
+		function() return ns.db.muteGameHits end,
+		function(v)
+			ns.db.muteGameHits = v
+			ns.Sounds.SyncGameMutes()
+		end,
+		"general")
+	muteGame:SetPoint("TOPLEFT", 16, y)
+	y = y - 30
+
 	local inst = makeCheckbox(
 		"Play in dungeons and raids",
 		"Untick to automatically silence Custom Hit Sounds inside dungeons and raids.",

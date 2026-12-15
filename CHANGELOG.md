@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.3
+
+- Added **Mute default game weapon sounds when replaced** (on by default in `/chs`): automatically silences WoW's built-in weapon hit, crit, parry, shield block, and swing sounds for each category where you have a custom sound assigned, and unmutes them again when cleared or when Custom Hit Sounds is muted.
+
 ## 1.0.2
 
 - Repeat cooldown now defaults to **Off** (`0 ms`) so there is no delay between hits (you can still raise it in `/chs` if you want throttling).

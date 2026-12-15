@@ -153,6 +153,7 @@ ns.DEFAULTS = {
 	enabled      = true,
 	channel      = "Master",
 	cooldownMs   = 0,
+	muteGameHits = true,
 	inInstances  = true,
 	inPvp        = true,
 	minimap      = { hide = false, minimapPos = ns.MINIMAP_START_POS },

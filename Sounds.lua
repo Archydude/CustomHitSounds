@@ -171,6 +171,7 @@ function Sounds.RemoveCustom(slug)
 			end
 		end
 	end
+	Sounds.SyncGameMutes()
 	return true
 end
 
@@ -244,6 +245,7 @@ end
 function Sounds.SetEventSound(eventKey, spec)
 	if not (ns.db and ns.db.events) then return end
 	ns.db.events[eventKey] = (spec and spec ~= "") and spec or "none"
+	Sounds.SyncGameMutes()
 end
 
 -- Toggles a sound inside an event's random pool.
@@ -267,6 +269,7 @@ function Sounds.TogglePoolSound(eventKey, spec)
 	else
 		ns.db.events[eventKey] = nextPool
 	end
+	Sounds.SyncGameMutes()
 end
 
 function Sounds.EventLabel(eventKey)
@@ -361,4 +364,61 @@ function Sounds.PlayEvent(eventKey)
 
 	local ok, err = Sounds.PlaySpec(picked)
 	return ok, picked, err
+end
+
+---------------------------------------------------------------------------
+-- Muting default WoW weapon hit/crit/parry/block/miss sounds when replaced
+---------------------------------------------------------------------------
+
+local MUTE_CATEGORY_EVENTS = {
+	hit   = { "hit", "inHit", "glancing" },
+	crit  = { "crit", "inCrit" },
+	parry = { "parry", "inParry" },
+	block = { "block", "inBlock" },
+	miss  = { "miss", "dodge", "inMiss", "inDodge" },
+}
+
+local mutedFiles = {} -- [fileDataID] = true
+
+local function categoryHasSound(category)
+	local keys = MUTE_CATEGORY_EVENTS[category]
+	if not keys then return false end
+	for _, key in ipairs(keys) do
+		if #Sounds.EventPool(key) > 0 then return true end
+	end
+	return false
+end
+
+-- Mutes default game weapon sounds for every category that currently has a custom sound
+-- assigned (while enabled and muteGameHits is on), and unmutes anything no longer active.
+function Sounds.SyncGameMutes()
+	if not (MuteSoundFile and UnmuteSoundFile and ns.GAME_MUTE_FILES) then return 0 end
+
+	local want = {}
+	if ns.db and ns.db.enabled and ns.db.muteGameHits then
+		for category, ids in pairs(ns.GAME_MUTE_FILES) do
+			if categoryHasSound(category) then
+				for _, id in ipairs(ids) do
+					want[id] = true
+				end
+			end
+		end
+	end
+
+	for id in pairs(mutedFiles) do
+		if not want[id] then
+			UnmuteSoundFile(id)
+			mutedFiles[id] = nil
+		end
+	end
+
+	local count = 0
+	for id in pairs(want) do
+		if not mutedFiles[id] then
+			MuteSoundFile(id)
+			mutedFiles[id] = true
+		end
+		count = count + 1
+	end
+	return count
 end
